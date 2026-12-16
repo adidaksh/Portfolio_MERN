@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://portfolio-mern-api-58jk.onrender.com/api/$1"
+    }
+  ]
+}
