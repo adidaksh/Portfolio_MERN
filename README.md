@@ -1,37 +1,64 @@
-# Neon Portfolio (MERN)
+# Personal Portfolio (MERN)
 
-## Chahiye
-- Node.js 22.12 ya naya
-- MongoDB: apne computer par MongoDB Community, ya free MongoDB Atlas cluster
+A full-stack personal portfolio with an animated 3D-style globe, a working contact form, and a private admin panel to manage projects and messages.
 
-## Chalane ke steps
-1. Is folder mein terminal kholo: `npm run setup`
-2. `server/.env.example` ki copy banao aur naam rakho `server/.env`
-3. `.env` mein bharo:
-   - `MONGO_URI` (Atlas ho to uski connection string)
-   - `ADMIN_PASSWORD` (8+ characters)
-   - `JWT_SECRET` (32+ random characters)
-4. Terminal 1: `npm run server`
-5. Terminal 2: `npm run client`
-6. Website: http://localhost:5173 , Admin: http://localhost:5173/admin
+**Live demo:** _add link after deployment_
 
-## Apni details
-- Naam, skills, experience, links: `client/src/data.js`
-- Projects: admin panel se (pehle 3 sample projects apne aap bante hain)
-- Resume: `client/public/resume.pdf` banao aur `data.js` mein `resumeUrl: '/resume.pdf'`
-- Colors: `client/src/styles.css` ki pehli line, globe ke colors `Globe.jsx` mein
+![Portfolio preview](./screenshot.png)
 
-## Contact form
-Messages MongoDB mein save hote hain aur admin panel mein dikhte hain.
-Email par bhi chahiye to `.env` mein `SMTP_USER`, `SMTP_PASS` (Gmail App Password), `MAIL_TO` bharo.
+## Features
 
-## Deploy (jaise Render par, MongoDB Atlas ke saath)
-- Build command: `npm run setup && npm run build`
-- Start command: `npm start`
-- Environment variables: `.env` wali values hosting dashboard mein daalo
+- Animated particle globe with neon styling, drawn on HTML canvas
+- Responsive layout with scroll animations
+- Projects loaded from MongoDB, with a detail view for each project
+- Contact form that saves messages to the database
+- Admin panel (JWT login) to add, edit and delete projects and read messages
+- Recruiter mode: a plain, quick-read version of the portfolio
+- Basic security: rate limiting, input validation, Helmet headers
 
-## Deploy se pehle check karo
-- [ ] Contact form se message bhejo, admin mein dikhna chahiye
-- [ ] Admin se project add, edit, delete karo
-- [ ] Phone par website kholo
-- [ ] Sample naam, numbers aur projects hata do
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| Frontend | React, Vite, CSS |
+| Backend | Node.js, Express |
+| Database | MongoDB (Mongoose) |
+| Auth | JSON Web Tokens |
+
+## Project structure
+
+```
+client/   React app (UI, globe, contact form, admin panel)
+server/   Express API, MongoDB models, authentication
+```
+
+## Run locally
+
+Requirements: Node.js 22+ and a MongoDB database (local or Atlas).
+
+```bash
+npm run setup
+cp server/.env.example server/.env   # then fill in the values
+npm run server                       # terminal 1
+npm run client                       # terminal 2
+```
+
+Open `http://localhost:5173`. The admin panel is at `/admin`.
+
+## Environment variables
+
+Set these in `server/.env` (never commit this file):
+
+- `MONGO_URI`: MongoDB connection string
+- `ADMIN_PASSWORD`: admin login password (8+ characters)
+- `JWT_SECRET`: long random string (32+ characters)
+- `SMTP_USER`, `SMTP_PASS`, `MAIL_TO`: optional, for email notifications
+
+## About this project
+
+I built this portfolio while learning the MERN stack, using Claude (an AI assistant) to help generate and explain parts of the code. I chose the design and features, set up the environment, customized the content, and am continuing to study and improve each part as I learn.
+
+## Author
+
+**Aditya**: Software / Frontend Developer
+[GitHub](https://github.com/adidaksh) · [LinkedIn](https://linkedin.com/) · adityadaksh31@gmail.com
