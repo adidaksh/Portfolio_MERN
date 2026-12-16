@@ -1,0 +1,73 @@
+:root { --cyan: #22d3ee; --pink: #d946ef; --violet: #8b5cf6; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: #05030f; color: #e0e7ff; font-family: 'Space Grotesk', system-ui, sans-serif; line-height: 1.6; overflow-x: hidden; }
+a { color: var(--cyan); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img { max-width: 100%; border-radius: 8px; }
+nav { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 6vw; background: rgba(5,3,15,.7); backdrop-filter: blur(10px); }
+nav div { display: flex; gap: 18px; align-items: center; }
+nav a { color: #a5b4fc; text-decoration: none; }
+nav button { background: none; border: 1px solid var(--pink); border-radius: 99px; padding: 4px 14px; box-shadow: 0 0 10px var(--pink); }
+.hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 90px 6vw; }
+.globe { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro { position: relative; max-width: 560px; }
+h1 { font-size: clamp(40px, 8vw, 84px); line-height: 1.1; color: #fff; text-shadow: 0 0 8px var(--cyan), 0 0 24px var(--cyan), 0 0 48px var(--violet); animation: flicker 4s infinite; }
+.hello { color: #f0abfc; text-shadow: 0 0 10px var(--pink); }
+.typed { font-size: 24px; color: #c4b5fd; min-height: 40px; }
+.typed i { animation: blink 1s steps(1) infinite; }
+.row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px; }
+.btn { display: inline-block; padding: 10px 24px; border: 1px solid var(--cyan); border-radius: 99px; background: rgba(5,3,15,.6); color: #fff; text-decoration: none; box-shadow: 0 0 10px var(--cyan), inset 0 0 10px var(--cyan); transition: transform .2s; }
+.btn:hover { transform: translateY(-3px); }
+.btn.pink { border-color: var(--pink); box-shadow: 0 0 10px var(--pink), inset 0 0 10px var(--pink); }
+.marquee { overflow: hidden; border-block: 2px solid var(--pink); box-shadow: 0 0 20px var(--pink); white-space: nowrap; }
+.marquee div { display: flex; width: max-content; animation: slide 20s linear infinite; padding: 14px 0; color: #67e8f9; text-shadow: 0 0 10px var(--cyan); }
+.marquee span { white-space: pre; }
+section { max-width: 1100px; margin: 0 auto; padding: 90px 6vw 10px; }
+section h2 { font-size: 34px; color: #fff; text-shadow: 0 0 14px var(--pink); margin-bottom: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px; margin-top: 24px; }
+.card { text-align: left; background: #0f0a24; border: 1px solid var(--n, var(--cyan)); border-radius: 16px; padding: 22px; box-shadow: 0 0 14px var(--n, var(--cyan)); transition: transform .15s, box-shadow .25s; }
+.card:nth-child(3n+2) { --n: var(--pink); }
+.card:nth-child(3n) { --n: #a3e635; }
+.card:hover, .card:focus-visible { box-shadow: 0 0 36px var(--n, var(--cyan)); }
+.card img { height: 150px; width: 100%; object-fit: cover; margin-bottom: 12px; }
+.stat b { display: block; font-size: 36px; color: #c4b5fd; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.chips span { font-size: 12px; border: 1px solid #4c1d95; border-radius: 99px; padding: 2px 10px; }
+.timeline { border-left: 2px solid var(--cyan); padding-left: 26px; }
+.timeline > div { position: relative; margin-bottom: 30px; }
+.timeline > div::before { content: ''; position: absolute; left: -33px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 16px var(--cyan); }
+form { display: grid; gap: 14px; max-width: 620px; }
+input, textarea { width: 100%; background: #0f0a24; border: 1px solid #4c1d95; border-radius: 10px; padding: 12px 14px; }
+input:focus, textarea:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 14px var(--cyan); }
+form .btn { justify-self: start; }
+.trap { position: absolute; left: -9999px; }
+.ok { color: #a3e635; } .err { color: #fb7185; }
+footer { display: flex; justify-content: center; gap: 24px; padding: 50px 20px; }
+.reveal { opacity: 0; transform: perspective(900px) rotateX(14deg) translateY(50px); transition: opacity .8s, transform .8s; }
+.reveal.in { opacity: 1; transform: none; }
+.overlay { position: fixed; inset: 0; z-index: 10; background: rgba(2,1,8,.85); display: grid; place-items: center; padding: 16px; }
+.modal { position: relative; width: min(640px, 100%); max-height: 90vh; overflow: auto; background: #0f0a24; border: 1px solid var(--violet); border-radius: 18px; padding: 28px; box-shadow: 0 0 40px var(--violet); animation: pop .35s; }
+.modal h4 { color: var(--cyan); margin-top: 16px; }
+.x { position: absolute; right: 16px; top: 10px; background: none; border: 0; font-size: 30px; }
+.flow { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 10px; }
+.flow span { position: relative; border: 1px solid var(--cyan); border-radius: 10px; padding: 8px 12px; animation: light 3s infinite; }
+.flow span:not(:last-child)::after { content: '→'; position: absolute; right: -21px; color: var(--pink); }
+.recruiter, .admin { max-width: 760px; margin: 0 auto; padding: 30px 20px 60px; }
+.recruiter h1 { animation: none; text-shadow: none; font-size: 40px; margin-top: 24px; }
+.recruiter h2, .admin h2 { margin: 26px 0 10px; }
+.recruiter ul { padding-left: 20px; }
+.admin label { display: grid; gap: 4px; font-size: 14px; color: #a5b4fc; }
+.item { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #27185a; padding: 12px 0; overflow-wrap: anywhere; }
+.item button { background: none; border: 1px solid #4c1d95; border-radius: 6px; padding: 2px 10px; margin-left: 8px; height: fit-content; }
+@media (max-width: 800px) {
+  .hero { align-items: flex-start; padding-top: 120px; min-height: max(100svh, 780px); }
+  nav div a { display: none; }
+}
+@keyframes flicker { 0%, 18%, 22%, 100% { opacity: 1; } 20% { opacity: .5; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes pop { from { opacity: 0; transform: scale(.85) rotateX(15deg); } }
+@keyframes light { 15% { box-shadow: 0 0 18px var(--cyan); background: #0e3a4a; } 35% { box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
